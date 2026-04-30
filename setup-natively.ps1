@@ -141,6 +141,15 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-Host "[OK] Dependencies installed" -ForegroundColor Green
 
+# Rebuild native modules (better-sqlite3, etc.) for Electron ABI
+Write-Host "`nRebuilding native modules for Electron..." -ForegroundColor Cyan
+npx electron-rebuild
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "electron-rebuild failed. Native modules may not work with Electron."
+    exit 1
+}
+Write-Host "[OK] Native modules rebuilt for Electron" -ForegroundColor Green
+
 # ============================================================
 # 5. BUILD NATIVE AUDIO MODULE (Rust)
 # ============================================================

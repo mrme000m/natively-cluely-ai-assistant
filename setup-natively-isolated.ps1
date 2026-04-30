@@ -477,6 +477,20 @@ function Invoke-NpmInstall {
     exit 1
 }
 
+function Invoke-ElectronRebuild {
+    Write-Log -Message "========== REBUILDING NATIVE MODULES FOR ELECTRON =========="
+    Set-Location $RepoDir
+    Write-Log -Message "Running npx electron-rebuild (fixes ABI mismatch for better-sqlite3, etc.)..."
+    & npx electron-rebuild
+    if ($LASTEXITCODE -ne 0) {
+        Write-Log -Level 'ERROR' -Message "electron-rebuild failed."
+        Write-Log -Message "Native modules like better-sqlite3 were compiled for Node.js but Electron needs a different ABI."
+        Write-Log -Message "Without this step the app will crash with ERR_DLOPEN_FAILED."
+        exit 1
+    }
+    Write-Log -Level 'SUCCESS' -Message "Native modules rebuilt for Electron successfully."
+}
+
 function Invoke-BuildNative {
     Write-Log -Message "========== BUILDING NATIVE AUDIO MODULE =========="
     Set-Location $RepoDir
@@ -594,6 +608,7 @@ function Main {
     Invoke-CloneRepo
     New-DotEnv
     Invoke-NpmInstall
+    Invoke-ElectronRebuild
     Invoke-BuildNative
     New-RevertScript
     Save-Manifest
