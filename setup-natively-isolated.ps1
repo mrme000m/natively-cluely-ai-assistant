@@ -32,7 +32,7 @@ $GitVersion    = '2.49.0'
 $GitUrl        = "https://github.com/git-for-windows/git/releases/download/v$GitVersion.windows.1/MinGit-$GitVersion-64-bit.zip"
 $RustupUrl     = 'https://win.rustup.rs/x86_64'
 $VsBuildToolsUrl = 'https://aka.ms/vs/17/release/vs_BuildTools.exe'
-$RepoUrl       = 'https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant.git'
+$RepoUrl       = 'https://github.com/mrme000m/natively-cluely-ai-assistant.git'
 
 # ---------------------------------------------------------------------------
 # GLOBAL STATE

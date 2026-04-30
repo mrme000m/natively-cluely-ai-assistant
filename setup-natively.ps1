@@ -19,7 +19,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$RepoUrl = 'https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant.git'
+$RepoUrl = 'https://github.com/mrme000m/natively-cluely-ai-assistant.git'
 $RepoName = 'natively-cluely-ai-assistant'
 $TargetDir = Join-Path $PWD $RepoName
 
